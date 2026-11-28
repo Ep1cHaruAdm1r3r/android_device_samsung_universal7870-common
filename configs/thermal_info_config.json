@@ -44,6 +44,21 @@
             ],
             "VrThreshold": "NAN",
             "Multiplier": 0.001
+        },
+        {
+            "Name": "battery",
+            "Type": "BATTERY",
+            "HotThreshold": [
+                "NAN",
+                42.0,
+                45.0,
+                48.0,
+                52.0,
+                56.0,
+                60.0
+            ],
+            "VrThreshold": "NAN",
+            "Multiplier": 0.1
         }
     ],
     "CoolingDevices": [
