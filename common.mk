@@ -335,6 +335,10 @@ PRODUCT_PROPERTY_OVERRIDES += \
     ro.lmk.use_minfree_levels=true \
     ro.lmk.use_psi=false
 
+# IORAP
+PRODUCT_SYSTEM_PROPERTIES += \
+    ro.iorapd.enable=false
+
 # APEX
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.apex.updatable=false
@@ -377,7 +381,8 @@ PRODUCT_PROPERTY_OVERRIDES += \
     debug.hwc.nodirtyregion=1 \
     debug.sf.disable_backpressure=1 \
     ro.sf.lcd_density=320 \
-    ro.hardware.egl=mali
+    ro.hardware.egl=mali \
+    ro.surface_flinger.supports_background_blur=0
 
 # GPU WFD support
 PRODUCT_PROPERTY_OVERRIDES += \
