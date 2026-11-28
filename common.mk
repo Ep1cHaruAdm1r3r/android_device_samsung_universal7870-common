@@ -65,10 +65,12 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     android.hardware.camera.provider@2.5-legacy \
     android.hardware.camera.provider@2.5-service \
+    camera.universal7870 \
+    libexynoscamera \
+    libexynoscamera3 \
     libgui_vendor \
     libcsc \
-    libhwjpeg \
-    libexynoscamera_shim
+    libhwjpeg
 
 # ConfigStore
 PRODUCT_PACKAGES += \

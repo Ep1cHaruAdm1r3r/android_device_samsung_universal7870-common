@@ -176,9 +176,6 @@ USE_XML_AUDIO_POLICY_CONF := 1
 TARGET_AUDIOHAL_VARIANT := samsung
 BOARD_USE_SAMSUNG_AUDIO := true
 
-# Shims
-TARGET_LD_SHIM_LIBS += \
-    /vendor/lib/libexynoscamera.so|libexynoscamera_shim.so \
-    /vendor/lib/libexynoscamera3.so|libexynoscamera_shim.so 
+
 
 
