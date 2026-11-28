@@ -81,6 +81,32 @@
         <item>255</item>  <!-- 10000+ -->
     </integer-array>
 
+    <!-- Compensated mapping for ea8061s_hd (max 353 nits) so the gamma slider responds from the start -->
+    <integer-array name="config_screenBrightnessBacklight">
+        <item>0</item>
+        <item>2</item>
+        <item>15</item>
+        <item>35</item>
+        <item>65</item>
+        <item>100</item>
+        <item>140</item>
+        <item>180</item>
+        <item>220</item>
+        <item>255</item>
+    </integer-array>
+    <array name="config_screenBrightnessNits">
+        <item>0.0</item>
+        <item>2.0</item>
+        <item>6.0</item>
+        <item>15.0</item>
+        <item>35.0</item>
+        <item>70.0</item>
+        <item>120.0</item>
+        <item>185.0</item>
+        <item>265.0</item>
+        <item>353.0</item>
+    </array>
+
     <!-- Minimum screen brightness setting allowed by the power manager.
          The user is forbidden from setting the brightness below this level. -->
     <integer name="config_screenBrightnessSettingMinimum">2</integer>
