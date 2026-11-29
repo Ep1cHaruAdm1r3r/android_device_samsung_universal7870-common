@@ -378,7 +378,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
     ro.hwui.use_vulkan=false \
     debug.hwc.otf=1 \
     debug.hwc.winupdate=1 \
-    debug.hwc.nodirtyregion=1 \
+    debug.hwc.nodirtyregion=0 \
     debug.sf.disable_backpressure=1 \
     ro.sf.lcd_density=320 \
     ro.hardware.egl=mali \
@@ -403,7 +403,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
 
 # SurfaceFlinger
 PRODUCT_PROPERTY_OVERRIDES += \
-    debug.sf.auto_latch_unsignaled=0 \
+    debug.sf.latch_unsignaled=1 \
     debug.sf.enable_hwc_vds=0 \
     debug.sf.enable_transaction_tracing=false \
     ro.surface_flinger.max_frame_buffer_acquired_buffers=3 
