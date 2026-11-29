@@ -128,6 +128,42 @@ void vendor_load_properties()
         set_ro_product_prop("model", "SM-J701F");
         set_ro_product_prop("device", "j7velte");
         set_ro_product_prop("name", "j7veltedx");
+    } else if (bootloader.find("G610M") == 0) {
+        /* SM-G610M */
+        property_override("ro.build.description", "on7xelteub-user 8.1.0 M1AJQ G610MUBS8CTH4 release-keys", false);
+        set_ro_product_prop("model", "SM-G610M");
+        set_ro_product_prop("device", "on7xelte");
+        set_ro_product_prop("name", "on7xelteub");
+    } else if (bootloader.find("G610F") == 0) {
+        /* SM-G610F */
+        property_override("ro.build.description", "on7xeltedd-user 8.1.0 M1AJQ G610FDDU1CTG2 release-keys", false);
+        set_ro_product_prop("model", "SM-G610F");
+        set_ro_product_prop("device", "on7xelte");
+        set_ro_product_prop("name", "on7xeltedd");
+    } else if (bootloader.find("G610K") == 0) {
+        /* SM-G610K */
+        property_override("ro.build.description", "on7xeltektt-user 8.1.0 M1AJQ G610KKKU2CTI1 release-keys", false);
+        set_ro_product_prop("model", "SM-G610K");
+        set_ro_product_prop("device", "on7xelte");
+        set_ro_product_prop("name", "on7xeltektt");
+    } else if (bootloader.find("G610L") == 0) {
+        /* SM-G610L */
+        property_override("ro.build.description", "on7xeltelgt-user 8.1.0 M1AJQ G610LKLU2CTI1 release-keys", false);
+        set_ro_product_prop("model", "SM-G610L");
+        set_ro_product_prop("device", "on7xelte");
+        set_ro_product_prop("name", "on7xeltelgt");
+    } else if (bootloader.find("G610S") == 0) {
+        /* SM-G610S */
+        property_override("ro.build.description", "on7xelteskt-user 8.1.0 M1AJQ G610SKSU2CTI1 release-keys", false);
+        set_ro_product_prop("model", "SM-G610S");
+        set_ro_product_prop("device", "on7xelte");
+        set_ro_product_prop("name", "on7xelteskt");
+    } else if (bootloader.find("G610Y") == 0) {
+        /* SM-G610Y */
+        property_override("ro.build.description", "on7xeltezt-user 7.0 NRD90M G610YZTU2BRK1 release-keys", false);
+        set_ro_product_prop("model", "SM-G610Y");
+        set_ro_product_prop("device", "on7xelte");
+        set_ro_product_prop("name", "on7xeltezt");
     }
     else {
         /* J710F if not found*/

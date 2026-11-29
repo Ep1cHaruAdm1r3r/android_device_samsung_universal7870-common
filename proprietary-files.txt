@@ -1,29 +1,28 @@
 # Device-specific libraries are detailed
-# Camera J710MNUBS4CTF2
-vendor/lib/libexynoscamera.so
-vendor/lib/libexynoscamera3.so
 
 # Camera common - M105MUBUACWC2
-vendor/lib/hw/camera.universal7870_go.so:vendor/lib/hw/camera.universal7870.so
 vendor/lib/libcamera_client.so
 vendor/lib/libstainkiller.so
 vendor/lib/libsecnativefeature.so
 vendor/lib/libuniplugin.so
 vendor/lib/libsensorlistener.so
 
-# Firmware - Bluetooth - J710MNUBS4CTF2
+# Firmware - Bluetooth - J710MNUBS4CTF2 / G610MUBS8CTH4
 vendor/firmware/bcm4343A0_V0080.0285.hcd
 vendor/firmware/bcm43438_V0077.0315.hcd
+vendor/firmware/bcm43438A1_V0077.0316.hcd
 
-# Firmware - Camera - J701MUBU6BSD3
+# Firmware - Camera - J701MUBU6BSD3 / G610MUBS8CTH4 / G610SKSU2CTI1
 vendor/firmware/fimc_is_lib.bin
 vendor/firmware/setfile_3l2.bin
 vendor/firmware/setfile_5e3.bin
+vendor/firmware/setfile_4h5yc.bin
+vendor/firmware/setfile_imx258.bin
 
 # Firmware - MFC (Multi Format Codec) - M105MUBUACWC2
 vendor/firmware/mfc_fw.bin
 
-# Firmware - WiFi - J710MNUBS4CTF2
+# Firmware - WiFi - J710MNUBS4CTF2 / G610MUBS8CTH4 (nvram) / G610SKSU2CTI1 (_3s)
 vendor/etc/wifi/bcmdhd_apsta.bin
 vendor/etc/wifi/bcmdhd_mfg.bin
 vendor/etc/wifi/bcmdhd_sta.bin
@@ -42,7 +41,7 @@ vendor/bin/hw/macloader
 # Mali graphics - MaliT830_r29p0 - M105MUBUACWC2
 vendor/lib/egl/libGLES_mali.so;SYMLINK=vendor/lib/hw/vulkan.universal7870.so,vendor/lib/hw/vulkan.universal7870.so,vendor/lib/libOpenCL.so,vendor/lib/libOpenCL.so.1,vendor/lib/libOpenCL.so.1.1
 
-# Sensors - from J710MNUBS4CTF2
+# Sensors - J710MNUBS4CTF2 / J701MUBU6BSD3 / G610MUBS8CTH4
 vendor/lib/hw/sensors.universal7870_go.so:vendor/lib/hw/sensors.universal7870.so
 
 # Sec - A260GDDSCAUJ1

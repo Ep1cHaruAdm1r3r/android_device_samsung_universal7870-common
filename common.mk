@@ -322,7 +322,6 @@ PRODUCT_PACKAGES += \
 # 6. Device Overrides
 # -----------------------------------------------------------
 PRODUCT_AAPT_CONFIG := normal
-PRODUCT_AAPT_PREF_CONFIG := xhdpi
 PRODUCT_CHARACTERISTICS := default
 DEVICE_PACKAGE_OVERLAYS += $(COMMON_PATH)/overlay
 
@@ -380,7 +379,6 @@ PRODUCT_PROPERTY_OVERRIDES += \
     debug.hwc.winupdate=1 \
     debug.hwc.nodirtyregion=0 \
     debug.sf.disable_backpressure=1 \
-    ro.sf.lcd_density=320 \
     ro.hardware.egl=mali \
     ro.surface_flinger.supports_background_blur=0
 
