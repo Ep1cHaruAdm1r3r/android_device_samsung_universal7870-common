@@ -27,6 +27,10 @@ on post-fs-data
     mkdir /data/vendor 0771 root system
     mkdir /data/vendor/log 0771 root system
 
+    # Biometrics
+    mkdir /data/vendor/biometrics 0770 system system
+    mkdir /data/vendor/biometrics/fp 0770 system system
+
     # DRM
     mkdir /data/vendor/mediadrm 0770 media mediadrm
 
