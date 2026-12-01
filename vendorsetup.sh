@@ -6,3 +6,7 @@ if [ -f "${SCRIPT_DIR}/patches/apply-patches.sh" ]; then
     bash "${SCRIPT_DIR}/patches/apply-patches.sh"
 fi
 
+if [ -z "${BUILD_NUMBER}" ]; then
+    export BUILD_NUMBER="$(date +%Y%m%d)"
+fi
+
