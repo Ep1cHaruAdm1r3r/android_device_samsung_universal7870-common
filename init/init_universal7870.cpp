@@ -50,6 +50,18 @@ std::vector<std::string> ro_product_props_default_source_order = {
     "system_ext.",
 };
 
+std::vector<std::string> ro_build_props_default_source_order = {
+    "",
+    "bootimage.",
+    "odm.",
+    "odm_dlkm.",
+    "product.",
+    "system.",
+    "system_ext.",
+    "vendor.",
+    "vendor_dlkm.",
+};
+
 void property_override(char const prop[], char const value[], bool add)
 {
     auto pi = (prop_info *) __system_property_find(prop);
@@ -71,106 +83,101 @@ void set_ro_product_prop(char const prop[], char const value[])
 
 void set_ro_build_prop(char const prop[], char const value[])
 {
-    for (const auto &source : ro_product_props_default_source_order) {
+    for (const auto &source : ro_build_props_default_source_order) {
         auto prop_name = "ro." + source + "build." + prop;
         property_override(prop_name.c_str(), value, false);
     }
-};
+}
+
+void set_variant_props(char const model[], char const device[], char const name[],
+                       char const desc[], char const fingerprint[])
+{
+    property_override("ro.build.description", desc, false);
+    set_ro_build_prop("fingerprint", fingerprint);
+    set_ro_product_prop("model", model);
+    set_ro_product_prop("device", device);
+    set_ro_product_prop("name", name);
+    property_override("ro.build.product", device, false);
+}
 
 void vendor_load_properties()
 {
     std::string bootloader = GetProperty("ro.bootloader", "");
     if (bootloader.find("J710FQ") == 0) {
         /* SM-J710FQ */
-        property_override("ro.build.description", "j7xeltetur-user 8.1.0 M1AJQ J710FQXXU3CSG1 release-keys", false);
-        set_ro_product_prop("model", "SM-J710FQ");
-        set_ro_product_prop("device", "j7xelte");
-        set_ro_product_prop("name", "j7xeltetur");
+        set_variant_props("SM-J710FQ", "j7xelte", "j7xeltetur",
+                          "j7xeltetur-user 8.1.0 M1AJQ J710FQXXU3CSG1 release-keys",
+                          "samsung/j7xeltetur/j7xelte:8.1.0/M1AJQ/J710FQXXU3CSG1:user/release-keys");
     } else if (bootloader.find("J710F") == 0) {
         /* SM-J710F */
-        property_override("ro.build.description", "j7xeltexx-user 8.1.0 M1AJQ J710FXXS6CTC1 release-keys", false);
-        set_ro_product_prop("model", "SM-J710F");
-        set_ro_product_prop("device", "j7xelte");
-        set_ro_product_prop("name", "j7xeltexx");
+        set_variant_props("SM-J710F", "j7xelte", "j7xeltexx",
+                          "j7xeltexx-user 8.1.0 M1AJQ J710FXXU6CZC2 release-keys",
+                          "samsung/j7xeltexx/j7xelte:8.1.0/M1AJQ/J710FXXU6CZC2:user/release-keys");
     } else if (bootloader.find("J710GN") == 0) {
         /* SM-J710GN */
-        property_override("ro.build.description", "j7xeltedx-user 8.1.0 M1AJQ J710GNDXS4CTJ1 release-keys", false);
-        set_ro_product_prop("model", "SM-J710GN");
-        set_ro_product_prop("device", "j7xelte");
-        set_ro_product_prop("name", "j7xeltedx");
+        set_variant_props("SM-J710GN", "j7xelte", "j7xeltedx",
+                          "j7xeltedx-user 8.1.0 M1AJQ J710GNDXS4CTJ1 release-keys",
+                          "samsung/j7xeltedx/j7xelte:8.1.0/M1AJQ/J710GNDXS4CTJ1:user/release-keys");
     } else if (bootloader.find("J710K") == 0) {
         /* SM-J710K */
-        property_override("ro.build.description", "j7xeltektt-user 8.1.0 M1AJQ J710KKKS1CTJ1 release-keys", false);
-        set_ro_product_prop("model", "SM-J710K");
-        set_ro_product_prop("device", "j7xeltektt");
-        set_ro_product_prop("name", "j7xeltektt");
+        set_variant_props("SM-J710K", "j7xeltektt", "j7xeltektt",
+                          "j7xeltektt-user 8.1.0 M1AJQ J710KKKS1CTJ1 release-keys",
+                          "samsung/j7xeltektt/j7xeltektt:8.1.0/M1AJQ/J710KKKS1CTJ1:user/release-keys");
     } else if (bootloader.find("J710MN") == 0) {
         /* SM-J710MN */
-        property_override("ro.build.description", "j7xelteub-user 8.1.0 M1AJQ J710MNUBS4CTF2 release-keys", false);
-        set_ro_product_prop("model", "SM-J710MN");
-        set_ro_product_prop("device", "j7xelte");
-        set_ro_product_prop("name", "j7xelteub");
-    }  else if (bootloader.find("J701MT") == 0) {
+        set_variant_props("SM-J710MN", "j7xelte", "j7xelteub",
+                          "j7xelteub-user 8.1.0 M1AJQ J710MNUBS4CTF2 release-keys",
+                          "samsung/j7xelteub/j7xelte:8.1.0/M1AJQ/J710MNUBS4CTF2:user/release-keys");
+    } else if (bootloader.find("J701MT") == 0) {
         /* SM-J701MT */
-        property_override("ro.build.description", "j7veltedtvvj-user 8.1.0 M1AJQ J701MTVJU6BSD1 release-keys", false);
-        set_ro_product_prop("model", "SM-J701MT");
-        set_ro_product_prop("device", "j7velte");
-        set_ro_product_prop("name", "j7veltedtvvj");
+        set_variant_props("SM-J701MT", "j7velte", "j7veltedtvvj",
+                          "j7veltedtvvj-user 9 PPR1.180610.011 J701MTVJUBCUF2 release-keys",
+                          "samsung/j7veltedtvvj/j7velte:9/PPR1.180610.011/J701MTVJUBCUF2:user/release-keys");
     } else if (bootloader.find("J701M") == 0) {
         /* SM-J701M */
-        property_override("ro.build.description", "j7velteub-user 8.1.0 M1AJQ J701MUBU6BSD3 release-keys", false);
-        set_ro_product_prop("model", "SM-J701M");
-        set_ro_product_prop("device", "j7velte");
-        set_ro_product_prop("name", "j7velteub");
+        set_variant_props("SM-J701M", "j7velte", "j7velteub",
+                          "j7velteub-user 9 PPR1.180610.011 J701MUBUBCZC2 release-keys",
+                          "samsung/j7velteub/j7velte:9/PPR1.180610.011/J701MUBUBCZC2:user/release-keys");
     } else if (bootloader.find("J701F") == 0) {
         /* SM-J701F */
-        property_override("ro.build.description", "j7veltedx-user 8.1.0 M1AJQ J701FXXU6BSD1 release-keys", false);
-        set_ro_product_prop("model", "SM-J701F");
-        set_ro_product_prop("device", "j7velte");
-        set_ro_product_prop("name", "j7veltedx");
+        set_variant_props("SM-J701F", "j7velte", "j7veltedx",
+                          "j7veltedx-user 9 PPR1.180610.011 J701FXXUACUH1 release-keys",
+                          "samsung/j7veltedx/j7velte:9/PPR1.180610.011/J701FXXUACUH1:user/release-keys");
     } else if (bootloader.find("G610M") == 0) {
         /* SM-G610M */
-        property_override("ro.build.description", "on7xelteub-user 8.1.0 M1AJQ G610MUBS8CTH4 release-keys", false);
-        set_ro_product_prop("model", "SM-G610M");
-        set_ro_product_prop("device", "on7xelte");
-        set_ro_product_prop("name", "on7xelteub");
+        set_variant_props("SM-G610M", "on7xelte", "on7xelteub",
+                          "on7xelteub-user 8.1.0 M1AJQ G610MUBS8CTH4 release-keys",
+                          "samsung/on7xelteub/on7xelte:8.1.0/M1AJQ/G610MUBS8CTH4:user/release-keys");
     } else if (bootloader.find("G610F") == 0) {
         /* SM-G610F */
-        property_override("ro.build.description", "on7xeltedd-user 8.1.0 M1AJQ G610FDDU1CTG2 release-keys", false);
-        set_ro_product_prop("model", "SM-G610F");
-        set_ro_product_prop("device", "on7xelte");
-        set_ro_product_prop("name", "on7xeltedd");
+        set_variant_props("SM-G610F", "on7xelte", "on7xeltedd",
+                          "on7xeltedd-user 8.1.0 M1AJQ G610FDDU1CTG2 release-keys",
+                          "samsung/on7xeltedd/on7xelte:8.1.0/M1AJQ/G610FDDU1CTG2:user/release-keys");
     } else if (bootloader.find("G610K") == 0) {
         /* SM-G610K */
-        property_override("ro.build.description", "on7xeltektt-user 8.1.0 M1AJQ G610KKKU2CTI1 release-keys", false);
-        set_ro_product_prop("model", "SM-G610K");
-        set_ro_product_prop("device", "on7xelte");
-        set_ro_product_prop("name", "on7xeltektt");
+        set_variant_props("SM-G610K", "on7xeltektt", "on7xeltektt",
+                          "on7xeltektt-user 8.1.0 M1AJQ G610KKKU2CTI1 release-keys",
+                          "samsung/on7xeltektt/on7xeltektt:8.1.0/M1AJQ/G610KKKU2CTI1:user/release-keys");
     } else if (bootloader.find("G610L") == 0) {
         /* SM-G610L */
-        property_override("ro.build.description", "on7xeltelgt-user 8.1.0 M1AJQ G610LKLU2CTI1 release-keys", false);
-        set_ro_product_prop("model", "SM-G610L");
-        set_ro_product_prop("device", "on7xelte");
-        set_ro_product_prop("name", "on7xeltelgt");
+        set_variant_props("SM-G610L", "on7xeltelgt", "on7xeltelgt",
+                          "on7xeltelgt-user 8.1.0 M1AJQ G610LKLU2CTI1 release-keys",
+                          "samsung/on7xeltelgt/on7xeltelgt:8.1.0/M1AJQ/G610LKLU2CTI1:user/release-keys");
     } else if (bootloader.find("G610S") == 0) {
         /* SM-G610S */
-        property_override("ro.build.description", "on7xelteskt-user 8.1.0 M1AJQ G610SKSU2CTI1 release-keys", false);
-        set_ro_product_prop("model", "SM-G610S");
-        set_ro_product_prop("device", "on7xelte");
-        set_ro_product_prop("name", "on7xelteskt");
+        set_variant_props("SM-G610S", "on7xelteskt", "on7xelteskt",
+                          "on7xelteskt-user 8.1.0 M1AJQ G610SKSU2CTI1 release-keys",
+                          "samsung/on7xelteskt/on7xelteskt:8.1.0/M1AJQ/G610SKSU2CTI1:user/release-keys");
     } else if (bootloader.find("G610Y") == 0) {
         /* SM-G610Y */
-        property_override("ro.build.description", "on7xeltezt-user 7.0 NRD90M G610YZTU2BRK1 release-keys", false);
-        set_ro_product_prop("model", "SM-G610Y");
-        set_ro_product_prop("device", "on7xelte");
-        set_ro_product_prop("name", "on7xeltezt");
-    }
-    else {
-        /* J710F if not found*/
-        property_override("ro.build.description", "j7xeltexx-user 8.1.0 M1AJQ J710FXXS6CTC1 release-keys", false);
-        set_ro_product_prop("model", "SM-J710F");
-        set_ro_product_prop("device", "j7xelte");
-        set_ro_product_prop("name", "j7xeltexx");
+        set_variant_props("SM-G610Y", "on7xelte", "on7xeltezt",
+                          "on7xeltezt-user 7.0 NRD90M G610YZTU2BRK1 release-keys",
+                          "samsung/on7xeltezt/on7xelte:7.0/NRD90M/G610YZTU2BRK1:user/release-keys");
+    } else {
+        /* J710F if not found */
+        set_variant_props("SM-J710F", "j7xelte", "j7xeltexx",
+                          "j7xeltexx-user 8.1.0 M1AJQ J710FXXU6CZC2 release-keys",
+                          "samsung/j7xeltexx/j7xelte:8.1.0/M1AJQ/J710FXXU6CZC2:user/release-keys");
     }
 
     LOG(INFO) << "Found bootloader id " << bootloader <<  ", setting build properties" << std::endl;
