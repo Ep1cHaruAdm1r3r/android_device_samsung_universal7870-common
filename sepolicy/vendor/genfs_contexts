@@ -128,3 +128,6 @@ genfscon sysfs /devices/12c30000.mfc0                u:object_r:sysfs_v4l:s0
 # debugfs
 genfscon debugfs /ion                                u:object_r:debugfs_ion:s0
 genfscon debugfs /mali                               u:object_r:debugfs_mali:s0
+
+# Bluetooth / FM rfkill state
+genfscon sysfs /devices/bluetooth/rfkill/rfkill0/state u:object_r:sysfs_bluetooth_writable:s0

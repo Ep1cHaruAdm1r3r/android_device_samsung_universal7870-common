@@ -37,6 +37,9 @@
 #define SOUND_PLAYBACK_SCO_DEVICE 3
 #define SOUND_CAPTURE_SCO_DEVICE 3
 
+/* FM Radio */
+#define SOUND_PLAYBACK_FM_DEVICE 4
+
 /* Wideband AMR callback */
 #ifndef RIL_UNSOL_SNDMGR_WB_AMR_REPORT
 #ifdef RIL_UNSOL_WB_AMR_STATE

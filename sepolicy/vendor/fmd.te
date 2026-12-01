@@ -1,0 +1,30 @@
+# Broadcom BCM4343x FM radio daemon. fmd powers the combo chip through the
+# rfkill sysfs node, loads its FM firmware over the shared Bluetooth UART and
+# controls the tuner through HCI vendor commands.
+type fmd, domain;
+type fmd_exec, exec_type, vendor_file_type, file_type;
+type fmd_socket, file_type;
+
+init_daemon_domain(fmd)
+
+# The rfkill sysfs interface checks CAP_NET_ADMIN in addition to file access.
+allow fmd self:global_capability_class_set net_admin;
+
+# /dev/ttySAC0 (shared with the Bluetooth stack) and rfkill state node.
+allow fmd bluetooth_device:chr_file rw_file_perms;
+allow fmd sysfs_bluetooth_writable:file rw_file_perms;
+
+# Firmware image (/vendor/firmware).
+r_dir_file(fmd, vendor_file)
+
+# Listening and accepted sockets.
+allow fmd self:unix_stream_socket { create bind listen accept getattr read write };
+allow fmd fmd_socket:sock_file rw_file_perms;
+allow fmd system_app:unix_stream_socket { read write getopt getattr shutdown };
+
+# FMRadio (system_app) connects to /dev/socket/fmd.
+allow system_app fmd:unix_stream_socket { connectto read write };
+allow system_app fmd_socket:sock_file write;
+
+# Legacy Broadcom FM JNI uses /dev/socket/fmd rather than a binder HAL.
+typeattribute fmd socket_between_core_and_vendor_violators;
